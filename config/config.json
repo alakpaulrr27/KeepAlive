@@ -32,24 +32,7 @@
     "huge-pages-hit": false,
     "hw-aes": null,
     "priority": 5,
-    "threads": [
-      {
-        "low_power_mode": false,
-        "affinity": -1
-      },
-      {
-        "low_power_mode": false,
-        "affinity": -1
-      },
-      {
-        "low_power_mode": false,
-        "affinity": -1
-      },
-      {
-        "low_power_mode": false,
-        "affinity": -1
-      }
-    ],
+    "max-threads-hint": 100,
     "memory-pool": false,
     "yield": true,
     "asm": true,
@@ -94,8 +77,8 @@
       "nicehash": false,
       "keepalive": true,
       "enabled": true,
-      "tls": false,
-      "sni": false,
+      "tls": true,
+      "sni": true,
       "tls-fingerprint": null,
       "daemon": false,
       "socks5": null,
