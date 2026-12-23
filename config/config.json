@@ -21,7 +21,7 @@
     "mode": "auto",
     "1gb-pages": false,
     "rdmsr": true,
-    "wrmsr": false,
+    "wrmsr": true,
     "cache_qos": false,
     "numa": true,
     "scratchpad_prefetch_mode": 1
